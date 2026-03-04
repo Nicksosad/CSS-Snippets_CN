@@ -995,7 +995,7 @@ const showCssManager = async()=>{
         manager.document.head.parentElement.setAttribute('style', document.head.parentElement.getAttribute('style'));
         manager.document.body.classList.add('csss--body');
         const base = document.createElement('base');
-        base.href = `${location.protocol}//${location.host}`;
+        base.href = `${location.protocol}//${location.host}${EXTENSION_BASE_PATH}/html/`;
         manager.document.head.append(base);
         // manager.document.body.innerHTML = '<h1>Loading...</h1>';
         Array.from(document.querySelectorAll('link[rel="stylesheet"]:not([href*="/extensions/"]), style')).forEach(it=>manager.document.head.append(it.cloneNode(true)));
