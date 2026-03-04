@@ -16,6 +16,8 @@ import { Snippet } from './src/Snippet.js';
 
 
 const NAME = new URL(import.meta.url).pathname.split('/').at(-2);
+const EXTENSION_BASE_PATH = `/scripts/extensions/third-party/${NAME}`;
+const MANAGER_URL = new URL('./html/manager.html', import.meta.url).toString();
 const watchCss = async()=>{
     try {
         const FilesPluginApi = (await import('../SillyTavern-FilesPluginApi/api.js')).FilesPluginApi;
@@ -957,7 +959,7 @@ const showCssManager = async()=>{
     }
     while (snippetDomMapper.pop());
     manager = window.open(
-        `${location.protocol}//${location.host}/scripts/extensions/third-party/SillyTavern-CssSnippets/html/manager.html`,
+        MANAGER_URL,
         'snippetManager',
         [
             'popup',
@@ -1033,16 +1035,16 @@ const showCssManager = async()=>{
     const editorScript = manager.document.createElement('script');
     editorScript.type = 'module';
     editorScript.innerHTML = `
-        import './scripts/extensions/third-party/SillyTavern-CssSnippets/lib/prism-code-editor/prism/languages/css.js';
-        import { highlightText } from './scripts/extensions/third-party/SillyTavern-CssSnippets/lib/prism-code-editor/prism/index.js';
-        import { createEditor } from './scripts/extensions/third-party/SillyTavern-CssSnippets/lib/prism-code-editor/index.js';
-        import { highlightBracketPairs } from './scripts/extensions/third-party/SillyTavern-CssSnippets/lib/prism-code-editor/extensions/matchBrackets/highlight.js';
-        import { matchBrackets } from './scripts/extensions/third-party/SillyTavern-CssSnippets/lib/prism-code-editor/extensions/matchBrackets/index.js';
-        import { indentGuides } from './scripts/extensions/third-party/SillyTavern-CssSnippets/lib/prism-code-editor/extensions/guides.js';
-        import { defaultCommands } from './scripts/extensions/third-party/SillyTavern-CssSnippets/lib/prism-code-editor/extensions/commands.js';
-        import { autoComplete, registerCompletions, fuzzyFilter } from './scripts/extensions/third-party/SillyTavern-CssSnippets/lib/prism-code-editor/extensions/autocomplete/index.js';
-        import { cursorPosition } from './scripts/extensions/third-party/SillyTavern-CssSnippets/lib/prism-code-editor/extensions/cursor.js';
-        import { cssCompletion } from './scripts/extensions/third-party/SillyTavern-CssSnippets/lib/prism-code-editor/extensions/autocomplete/css/index.js';
+        import '${EXTENSION_BASE_PATH}/lib/prism-code-editor/prism/languages/css.js';
+        import { highlightText } from '${EXTENSION_BASE_PATH}/lib/prism-code-editor/prism/index.js';
+        import { createEditor } from '${EXTENSION_BASE_PATH}/lib/prism-code-editor/index.js';
+        import { highlightBracketPairs } from '${EXTENSION_BASE_PATH}/lib/prism-code-editor/extensions/matchBrackets/highlight.js';
+        import { matchBrackets } from '${EXTENSION_BASE_PATH}/lib/prism-code-editor/extensions/matchBrackets/index.js';
+        import { indentGuides } from '${EXTENSION_BASE_PATH}/lib/prism-code-editor/extensions/guides.js';
+        import { defaultCommands } from '${EXTENSION_BASE_PATH}/lib/prism-code-editor/extensions/commands.js';
+        import { autoComplete, registerCompletions, fuzzyFilter } from '${EXTENSION_BASE_PATH}/lib/prism-code-editor/extensions/autocomplete/index.js';
+        import { cursorPosition } from '${EXTENSION_BASE_PATH}/lib/prism-code-editor/extensions/cursor.js';
+        import { cssCompletion } from '${EXTENSION_BASE_PATH}/lib/prism-code-editor/extensions/autocomplete/css/index.js';
 
         /**
          *
